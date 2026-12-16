@@ -1,0 +1,13 @@
+*.iso
+*.cso
+*.chd
+*.pbp
+*.7z
+*.zip
+*.rar
+PSP_GAME/
+SAVEDATA/
+PPSSPP_STATE/
+*.apk
+*.keystore
+*.jks
