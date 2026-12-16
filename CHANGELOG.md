@@ -1,4 +1,6 @@
 # Changelog
 
-## 0.1.0
-- Kerangka dokumentasi: README, BUILDING, daftar cheat, .gitignore.
+## 0.2.0
+- Ganti rencana PPSSPP dengan static recompilation.
+- Tambah sceKernelTryAllocateFpl, sceIoLseekAsync, callback Memory Stick.
+- Shim NEON untuk ARM64.

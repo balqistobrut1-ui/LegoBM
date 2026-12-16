@@ -1,12 +1,10 @@
-# Setup (belum dites di perangkat)
+# Build (Linux)
 
-Belum ada APK yang perlu di-build. Tahap awal memakai PPSSPP resmi.
+Butuh: git, curl, python3 + pip, g++, cmake, pkg-config, SDL2 dev, FFmpeg dev (libavcodec, libavutil, libswscale).
 
-1. Pasang PPSSPP dari Play Store atau ppsspp.org.
-2. Muat dump dari game milikmu.
-3. Titik awal untuk Redmi 12 (Helio G88):
-   - Backend: Vulkan. Kalau ada glitch atau crash, ganti ke OpenGL.
-   - Rendering resolution: 2x.
-   - Frameskip: mati. Kalau drop, turunkan resolusi ke 1x dulu.
-4. Di menu Controls, atur posisi, ukuran, dan transparansi tombol sentuh.
-5. Tes satu level penuh: FPS, audio, save dan load.
+```bash
+sudo apt install git curl g++ cmake pkg-config python3-pip libsdl2-dev libavcodec-dev libavutil-dev libswscale-dev
+bash setup.sh /path/LegoBatman.iso
+```
+
+Build Android belum tersedia.
