@@ -10,10 +10,10 @@ Repo ini tidak berisi ISO, aset, atau kode hasil recompile. Semua itu dibuat lok
 |---|---|
 | Recompile BOOT.BIN | 8308 fungsi, 0 instruksi gagal |
 | Build Linux x86-64 | Jalan: menu utama, New Game, cutscene intro |
-| Compile ARM64 (kode game + runtime) | Lolos compile, belum di-link atau dites di HP |
+| Renderer OpenGL ES 3.0 | Jalan di Linux/Mesa sampai cutscene, belum dites di GPU HP |
+| Compile ARM64 (kode game + runtime) | Lolos compile (sebelum perubahan GLES), belum di-link atau dites di HP |
 | Gameplay level, audio, save/load | Belum dites |
-| Renderer OpenGL ES (sekarang OpenGL 3.3) | Belum |
-| Proyek Android, APK | Belum ada |
+| Proyek Android, APK | Belum ada (butuh Android NDK) |
 | Kontrol sentuh, menu cheat, ESP | Belum |
 
 Basis: [half-minute-hero-psp-recomp](https://github.com/highcmd/half-minute-hero-psp-recomp) (GPL-3.0-or-later), dengan komponen dari PPSSPP.
