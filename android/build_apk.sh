@@ -3,6 +3,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; W="$HERE/../work"; O="$HERE/out"
 grep -q hmh_switch "$W/runtime/src/platform.cpp" || python3 "$HERE/../patch_android.py" "$W"
+grep -q cheats_tick "$W/runtime/src/hle_display.cpp" || python3 "$HERE/../patch_fix.py" "$W"
 cmake -S "$HERE" -B "$O/native" -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static \
   -DCMAKE_BUILD_TYPE=Release -DSDL_PREFIX="$SDL_PREFIX" -DFF_PREFIX="$FF_PREFIX"
@@ -16,7 +17,14 @@ python3 "$HERE/nolambda.py" "$O/sdljava"
 javac -nowarn -encoding utf-8 -source 8 -target 8 -classpath "$ANDROID_JAR" -d "$O/classes" \
   $(find "$O/sdljava" "$HERE/java" -name '*.java')
 dalvik-exchange --dex --min-sdk-version=26 --output="$O/apk/classes.dex" "$O/classes"
-aapt package -f -M "$HERE/AndroidManifest.xml" -I "$ANDROID_JAR" -A "$O/apk/assets" -F "$O/unsigned.apk"
+# logo pribadi (tidak di-commit): android/logo.jpg
+MF="$O/AndroidManifest.xml"; cp "$HERE/AndroidManifest.xml" "$MF"; RES=()
+if [ -f "$HERE/logo.jpg" ]; then
+  python3 "$HERE/make_icon.py" "$HERE/logo.jpg" "$O"; RES=(-S "$O/res")
+else
+  sed -i 's# android:icon="@mipmap/ic_launcher"##' "$MF"
+fi
+aapt package -f -M "$MF" "${RES[@]}" -I "$ANDROID_JAR" -A "$O/apk/assets" -F "$O/unsigned.apk"
 (cd "$O/apk" && aapt add "$O/unsigned.apk" classes.dex lib/arm64-v8a/*.so >/dev/null)
 zipalign -f 4 "$O/unsigned.apk" "$O/aligned.apk"
 [ -f "$HERE/debug.keystore" ] || keytool -genkeypair -keystore "$HERE/debug.keystore" -storepass android -keypass android \
