@@ -1,4 +1,5 @@
 work/
+android/out/
 *.iso
 *.cso
 *.7z

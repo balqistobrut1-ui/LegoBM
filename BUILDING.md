@@ -3,19 +3,24 @@
 Butuh: git, curl, python3 + pip, g++, cmake, pkg-config, SDL2 dev, FFmpeg dev (libavcodec, libavutil, libswscale).
 
 ```bash
-sudo apt install git curl g++ cmake pkg-config python3-pip libsdl2-dev libavcodec-dev libavutil-dev libswscale-dev
 bash setup.sh /path/LegoBatman.iso
 ```
 
-## Varian OpenGL ES (renderer yang dipakai Android)
+OpenGL ES di Linux: tambah `-DHMH_GLES=ON` pada cmake di `work/`.
 
-Setelah `setup.sh` (butuh libgles-dev dan libegl-dev):
+# Build APK (arm64)
+
+Jalankan `setup.sh` dulu, lalu siapkan:
+
+- Android NDK (yang dites: r30 build komunitas HomuHomu833; NDK resmi belum dites)
+- `android.jar` API 34
+- SDL 2.30.9: source + hasil `cmake --install` untuk arm64
+- FFmpeg 6.1.2 statis: `--enable-pic --disable-everything --disable-iconv --enable-swscale --enable-decoder=atrac3,atrac3p,h264,aac --enable-parser=h264`
+- aapt, apksigner, zipalign, dalvik-exchange, JDK 17
 
 ```bash
-cd work
-cmake -S . -B build/es -DHMH_GLES=ON -DCMAKE_BUILD_TYPE=Release -DHMH_NATIVE_ARCH=OFF
-cmake --build build/es
-build/es/hmh --iso iso/lbm.iso
+export NDK=... ANDROID_JAR=... SDL_PREFIX=... SDL_SRC=... FF_PREFIX=...
+bash android/build_apk.sh
 ```
 
-Build Android belum tersedia.
+Hasil: `android/out/LegoBM.apk`. APK berisi kode hasil recompile, jangan dibagikan.
