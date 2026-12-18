@@ -9,11 +9,12 @@ Repo ini tidak berisi ISO, aset, atau kode hasil recompile. Semua itu dibuat lok
 | Bagian | Status |
 |---|---|
 | Recompile BOOT.BIN | 8308 fungsi, 0 instruksi gagal |
-| Build Linux (OpenGL / OpenGL ES) | Jalan: menu utama, New Game, cutscene intro |
-| APK arm64 | Berhasil di-build, **belum dites di HP** |
-| Kontrol sentuh dasar | Ada, belum dites |
-| Gameplay level, audio, save/load, background/resume | Belum dites |
-| Menu cheat, ESP | Belum |
+| Build Linux (OpenGL / OpenGL ES) | Jalan sampai gameplay level |
+| APK arm64 (Redmi 12) | Jalan di HP: menu dan gameplay, ada laporan lag dan audio putus yang sedang diperbaiki |
+| Pembatas frame 30 FPS, audio buffer lebih besar, -O2/-O3 | Ada di v0.6, belum dites di HP |
+| Kontrol sentuh yang bisa digeser, menu cheat bertab, opsi grafis | Ada di v0.6 |
+| Cheat via Extras bawaan game | Terverifikasi di build Linux, lihat docs/CHEATS.md |
+| No clip, kamera bebas | Belum |
 
 Basis: [half-minute-hero-psp-recomp](https://github.com/highcmd/half-minute-hero-psp-recomp) (GPL-3.0-or-later), dengan komponen dari PPSSPP.
 
