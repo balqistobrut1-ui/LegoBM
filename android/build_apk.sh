@@ -4,6 +4,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; W="$HERE/../work"; O="$HERE/out"
 grep -q hmh_switch "$W/runtime/src/platform.cpp" || python3 "$HERE/../patch_android.py" "$W"
 grep -q cheats_tick "$W/runtime/src/hle_display.cpp" || python3 "$HERE/../patch_fix.py" "$W"
+grep -q frame_limit "$W/runtime/src/hle_display.cpp" || python3 "$HERE/../patch_perf.py" "$W"
 cmake -S "$HERE" -B "$O/native" -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static \
   -DCMAKE_BUILD_TYPE=Release -DSDL_PREFIX="$SDL_PREFIX" -DFF_PREFIX="$FF_PREFIX"
